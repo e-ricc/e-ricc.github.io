@@ -193,6 +193,8 @@ html[data-theme="dark"] {
  * Navigation: links always on the left; fixed vertical sidebar on wider screens
  ******************************************************************************/
 $sidebar-width: 230px;
+$sidebar-gap: 2.5rem; // space between the sidebar and the page content
+$content-width: {{ site.max_width | default: "800px" }}; // matches the theme's container
 
 // No name in the menu: "about" is the link back to the home page.
 #navbar .navbar-brand.title {
@@ -214,15 +216,27 @@ $sidebar-width: 230px;
 }
 
 @media (min-width: 768px) {
+  // Sidebar + content form one centred block. On wide monitors the empty space
+  // is split equally on both sides instead of opening up between the two.
+  :root {
+    --layout-offset: max(0px, calc((100vw - #{$sidebar-width} - #{$sidebar-gap} - #{$content-width}) / 2));
+  }
+
   body.fixed-top-nav {
     padding-top: 0;
-    padding-left: $sidebar-width;
+    padding-left: calc(var(--layout-offset) + #{$sidebar-width} + #{$sidebar-gap});
+    padding-right: var(--layout-offset);
+  }
+
+  body.fixed-top-nav > .container[role="main"] {
+    margin-left: 0;
+    margin-right: auto;
   }
 
   #navbar.fixed-top {
     top: 0;
     bottom: 0;
-    left: 0;
+    left: var(--layout-offset);
     right: auto;
     width: $sidebar-width;
     flex-direction: column;
