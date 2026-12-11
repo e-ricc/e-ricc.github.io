@@ -8,4 +8,9 @@ email: ester.riccardi@unitn.it # Main contact email.
 # github_username: your-github
 linkedin_username: ester-riccardi-a5b68a2a4
 scholar_userid: ezEpag0AAAAJ
+# X: custom entry so the link goes to x.com (x_username would link to twitter.com).
+x_profile:
+  logo: fa-brands fa-x-twitter
+  title: X
+  url: https://x.com/ester_ricc
 # orcid_id: 0000-0000-0000-0000
