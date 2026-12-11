@@ -193,8 +193,10 @@ html[data-theme="dark"] {
  * Navigation: links always on the left; fixed vertical sidebar on wider screens
  ******************************************************************************/
 $sidebar-width: 230px;
-$sidebar-gap: 2.5rem; // space between the sidebar and the page content
+$sidebar-gap: 40px; // space between the sidebar and the page content
 $content-width: {{ site.max_width | default: "800px" }}; // matches the theme's container
+// Sidebar + gap + content: above this viewport width the whole block is centred.
+$layout-width: $sidebar-width + $sidebar-gap + $content-width;
 
 // No name in the menu: "about" is the link back to the home page.
 #navbar .navbar-brand.title {
@@ -216,16 +218,9 @@ $content-width: {{ site.max_width | default: "800px" }}; // matches the theme's 
 }
 
 @media (min-width: 768px) {
-  // Sidebar + content form one centred block. On wide monitors the empty space
-  // is split equally on both sides instead of opening up between the two.
-  :root {
-    --layout-offset: max(0px, calc((100vw - #{$sidebar-width} - #{$sidebar-gap} - #{$content-width}) / 2));
-  }
-
   body.fixed-top-nav {
     padding-top: 0;
-    padding-left: calc(var(--layout-offset) + #{$sidebar-width} + #{$sidebar-gap});
-    padding-right: var(--layout-offset);
+    padding-left: $sidebar-width + $sidebar-gap;
   }
 
   body.fixed-top-nav > .container[role="main"] {
@@ -236,7 +231,7 @@ $content-width: {{ site.max_width | default: "800px" }}; // matches the theme's 
   #navbar.fixed-top {
     top: 0;
     bottom: 0;
-    left: var(--layout-offset);
+    left: 0;
     right: auto;
     width: $sidebar-width;
     flex-direction: column;
@@ -291,6 +286,20 @@ $content-width: {{ site.max_width | default: "800px" }}; // matches the theme's 
 @media (max-width: 575.98px) {
   .publications ol.bibliography li .preview {
     max-width: 180px;
+  }
+}
+
+// Wide screens: sidebar + content form one centred block, so the free space
+// is split on both sides instead of opening a gap between the two.
+// (Only "50vw - Npx" in calc(): the production CSS minifier mangles var()
+// inside calc() and strips the spaces CSS requires around "+".)
+@media (min-width: $layout-width) {
+  body.fixed-top-nav {
+    padding-left: calc(50vw - #{math.div($layout-width, 2) - $sidebar-width - $sidebar-gap});
+  }
+
+  #navbar.fixed-top {
+    left: calc(50vw - #{math.div($layout-width, 2)});
   }
 }
 
