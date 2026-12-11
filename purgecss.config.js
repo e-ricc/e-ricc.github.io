@@ -18,5 +18,7 @@ module.exports = {
     "font-weight-bold",
     "font-weight-medium",
     "font-weight-lighter",
+    // Added at runtime by medium-zoom (click-to-zoom images), so absent from the HTML.
+    /^medium-zoom/,
   ],
 };
