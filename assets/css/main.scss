@@ -143,6 +143,15 @@ html[data-theme="dark"] {
   background-color: #ffffff;
 }
 
+// The theme gives each entry's text only 8 of 12 columns (badge/preview take
+// 2), leaving an empty strip on the right. Let the text fill the row.
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 {
+    flex: 0 0 83.333333%;
+    max-width: 83.333333%;
+  }
+}
+
 /*******************************************************************************
  * CV page
  ******************************************************************************/
