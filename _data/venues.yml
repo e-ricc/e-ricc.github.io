@@ -1,3 +1,5 @@
 # Venue badges for publications (matched by the bibtex "abbr" field).
 "CLeaR":
   url: https://www.cclear.cc/2025
+"arXiv":
+  url: https://arxiv.org/
