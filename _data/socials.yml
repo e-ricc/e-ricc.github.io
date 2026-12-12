@@ -13,4 +13,9 @@ x_profile:
   logo: fa-brands fa-x-twitter
   title: X
   url: https://x.com/ester_ricc
+# MHUG research group (no logo available on their site, so a lab icon).
+mhug:
+  logo: fa-solid fa-flask
+  title: MHUG lab
+  url: https://mhug.disi.unitn.it/
 # orcid_id: 0000-0000-0000-0000
