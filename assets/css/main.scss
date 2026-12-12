@@ -371,20 +371,23 @@ $layout-width: $sidebar-width + $sidebar-gap + $content-width;
 }
 
 /*******************************************************************************
- * Typography: Montserrat everywhere
+ * Typography: Inter for text, Montserrat for the name and section titles
  ******************************************************************************/
 body,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 .navbar,
 button,
 input,
 select,
 textarea {
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: "Montserrat", sans-serif;
 }
 
