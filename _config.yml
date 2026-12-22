@@ -88,9 +88,9 @@ max_width: 800px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://e-ricc.github.io/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -214,6 +214,11 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/
+  - requirements.txt
+  - test/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -480,7 +485,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,600,700|Inter:300,300i,400,400i,500,600,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,600,700|Manrope:300,400,500,600,700|Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:
