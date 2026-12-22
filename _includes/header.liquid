@@ -171,4 +171,22 @@
       crossorigin="anonymous"
     ></script>
   {% endif %}
+  {% if site.enable_darkmode %}
+    <!--
+      Two-mode theme toggle: switch between light and dark only (the theme
+      also cycles through "system"). Runs in the capture phase so the
+      theme's own three-way click handler never fires.
+    -->
+    <script>
+      window.addEventListener(
+        'click',
+        function (event) {
+          if (!event.target.closest || !event.target.closest('#light-toggle')) return;
+          event.stopPropagation();
+          setThemeSetting(determineComputedTheme() === 'dark' ? 'light' : 'dark');
+        },
+        true
+      );
+    </script>
+  {% endif %}
 </header>
